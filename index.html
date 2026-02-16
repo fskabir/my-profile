@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farah Kabir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFFEF7;
+            --warm-green: #4A7C59;
+            --sage: #6B9080;
+            --golden: #E8B44F;
+            --text-dark: #2A2A2A;
+            --text-light: #5A5A5A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header with animated entrance */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(107, 144, 128, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -30px) scale(1.05); }
+        }
+
+        .hero {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--warm-green);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite, fadeInUp 1s ease-out 0.6s both;
+            opacity: 0;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 10px); }
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 1.5rem;
+            color: var(--sage);
+        }
+
+        /* Content sections */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        section:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--sage), transparent);
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--golden);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--golden);
+        }
+
+        .content-block {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .content-block h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--warm-green);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            font-size: 1.125rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Cards with hover effects */
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 3px solid transparent;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(107, 144, 128, 0.04) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(74, 124, 89, 0.12);
+            border-left-color: var(--golden);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--warm-green);
+            margin-bottom: 1rem;
+        }
+
+        .card-text {
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* Quote styling */
+        .reflection-quote {
+            background: var(--warm-green);
+            color: var(--cream);
+            padding: 4rem 3rem;
+            border-radius: 2px;
+            position: relative;
+            margin: 4rem 0;
+        }
+
+        .reflection-quote::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-family: 'Crimson Pro', serif;
+            font-size: 8rem;
+            color: rgba(250, 248, 243, 0.15);
+            line-height: 1;
+        }
+
+        .reflection-quote p {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            color: var(--cream);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .content-block h2 {
+                font-size: 2rem;
+            }
+
+            .reflection-quote {
+                padding: 3rem 2rem;
+            }
+
+            .reflection-quote p {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection color */
+        ::selection {
+            background: var(--golden);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hero">
+            <h1>Farah Kabir</h1>
+            <p class="subtitle">Northern Virginia · Internal Medicine</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="content-block">
+                    <span class="section-title">About</span>
+                    <h2>Medicine through care and understanding</h2>
+                    <p>I'm a medical student from Northern Virginia pursuing internal medicine. I'm drawn to the diagnostic process and the opportunity to provide holistic, longitudinal care to patients.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="content-block">
+                    <span class="section-title">Formative Experience</span>
+                    
+                    <div class="card">
+                        <div class="card-title">A lesson in outcomes</div>
+                        <p class="card-text">During medical school, I made it a habit to follow up on previous patients through their charts. Several had been readmitted, and some passed away during hospitalization or soon after discharge. These outcomes shaped how I think about care—reinforcing that our responsibility extends beyond the immediate moment and that every decision we make has lasting implications.</p>
+                    </div>
+                    
+                    <div class="reflection-quote">
+                        <p>These experiences taught me that every patient encounter is part of a larger story, and our responsibility extends beyond the immediate moment of care.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="content-block">
+                    <span class="section-title">Path Forward</span>
+                    <h2>Why internal medicine</h2>
+                    <p>Internal medicine appeals to me because it satisfies my curiosity for solving diagnostic puzzles while allowing me to provide comprehensive, longitudinal care. I'm drawn to the intellectual challenge of piecing together clinical presentations, but also to the privilege of building relationships with patients over time and addressing their health in its full context—physical, emotional, and social.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="content-block">
+                    <span class="section-title">Beyond Medicine</span>
+                    
+                    <div class="card">
+                        <div class="card-title">Reading diversely</div>
+                        <p class="card-text">Outside of medicine, I'm passionate about reading across genres, cultures, and perspectives. Literature offers windows into experiences vastly different from my own—different lives, different struggles, different worlds. This practice of reading diversely has deepened my understanding of the human experience and made me more attuned to the varied backgrounds and stories that patients bring with them. Every book is a reminder that there are countless ways to see and move through the world, and that understanding starts with listening.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Farah Kabir · 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
